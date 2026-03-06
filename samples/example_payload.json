@@ -1,0 +1,15 @@
+{
+    "description": "TEMPLATE: Example API payload for your domain",
+    "note": "Replace this with a real example payload for your upstream API",
+    "example_record": {
+        "entity": {"id": "123"},
+        "memo": "Example record created from template",
+        "date": "2026-01-15",
+        "lines": {
+            "items": [
+                {"amount": 42.50, "memo": "Line item 1", "category": {"id": "10"}},
+                {"amount": 15.00, "memo": "Line item 2", "category": {"id": "11"}}
+            ]
+        }
+    }
+}

@@ -1,0 +1,61 @@
+# Enterprise MCP Template - Docker Compose
+# For local development and testing
+#
+# Usage:
+#   docker compose up --build
+#   docker compose up -d          (detached/background)
+#   docker compose logs -f        (follow logs)
+
+services:
+  mcp-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: enterprise-mcp-server
+    ports:
+      - "8000:8000"
+    environment:
+      # =====================================================================
+      # TEMPLATE: Replace these with your upstream API's env vars
+      # =====================================================================
+      
+      # Upstream API Configuration
+      - UPSTREAM_ACCOUNT_ID=${UPSTREAM_ACCOUNT_ID}
+      - UPSTREAM_API_BASE_URL=${UPSTREAM_API_BASE_URL}
+      - UPSTREAM_OAUTH_CLIENT_ID=${UPSTREAM_OAUTH_CLIENT_ID}
+      - UPSTREAM_OAUTH_CLIENT_SECRET=${UPSTREAM_OAUTH_CLIENT_SECRET}
+
+      # MCP Server Configuration
+      - MCP_TRANSPORT=http
+      - MCP_PORT=8000
+      - MCP_HOST=0.0.0.0
+      - MCP_SERVER_BASE_URL=${MCP_SERVER_BASE_URL:-http://localhost:8000}
+
+      # Token Store
+      - TOKEN_CACHE_ENABLED=true
+      - TOKEN_EXPIRY_BUFFER_SECS=300
+
+      # Logging
+      - LOG_LEVEL=INFO
+      - DEBUG=false
+
+    # TEMPLATE: Update the module path to match your package
+    command: ["python", "-m", "my_mcp_server", "http"]
+
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+    restart: unless-stopped
+
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 128M

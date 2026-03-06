@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise MCP Server</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f5f5f5;
+            color: #333;
+        }
+        h1 { color: #1a1a2e; }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        code {
+            background: #e8e8e8;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+        a { color: #0066cc; }
+        .status { color: #28a745; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Enterprise MCP Server</h1>
+    <div class="card">
+        <h2>Status: <span class="status">Running</span></h2>
+        <p>This MCP server is operational. Connect using an MCP-compatible client.</p>
+    </div>
+    <div class="card">
+        <h2>Endpoints</h2>
+        <ul>
+            <li><code>GET /health</code> - Health check (JSON)</li>
+            <li><code>GET /debug/logs</code> - Debug logs</li>
+            <li><code>GET /debug/server-info</code> - Server instance info</li>
+            <li><code>GET /debug/token-test</code> - OAuth token test</li>
+            <li><code>/mcp</code> - MCP protocol endpoint</li>
+        </ul>
+    </div>
+    <div class="card">
+        <h2>MCP Tools</h2>
+        <p>Connect with Claude Desktop, VS Code, or any MCP client to use:</p>
+        <ul>
+            <li><code>health()</code> - Server health check</li>
+            <li><code>ping()</code> - Simple ping/pong</li>
+            <li><code>create_record()</code> - Create a record</li>
+            <li><code>get_record()</code> - Fetch a record</li>
+            <li><code>update_record()</code> - Update a record</li>
+            <li><code>delete_record()</code> - Delete a record</li>
+            <li><code>execute_query()</code> - Run queries</li>
+            <li><code>get_record_schema()</code> - Get payload schema</li>
+        </ul>
+    </div>
+</body>
+</html>

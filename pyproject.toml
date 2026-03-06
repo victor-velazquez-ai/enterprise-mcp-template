@@ -1,0 +1,89 @@
+[project]
+name = "my-mcp-server"
+version = "0.1.0"
+description = "Enterprise-grade MCP server template with OAuth2 authentication"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "{{AUTHOR}}" }
+]
+keywords = ["mcp", "oauth2", "enterprise", "fastmcp", "template"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    # FastMCP 3.0 - standalone MCP framework with native host/port support
+    # Requires 3.0.0b2+ for OAuthProxy and CurrentAccessToken support
+    # Docs: https://gofastmcp.com/deployment/running-server
+    "fastmcp>=3.0.0b2",
+    
+    # HTTP client for upstream API calls (async, connection pooling, retry)
+    "httpx>=0.27.0",
+    
+    # Data validation and serialization
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.1.0",
+    
+    # Load .env files for local development
+    "python-dotenv>=1.0.0",
+    
+    # Enhanced logging (optional - can use stdlib logging instead)
+    "loguru>=0.7.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.0.0",
+    "black>=24.0.0",
+    "ruff>=0.3.0",
+    "mypy>=1.8.0",
+]
+# Production ASGI deployment (Azure Web App, AWS ECS, etc.)
+azure = [
+    "gunicorn>=21.2.0",
+    "uvicorn[standard]>=0.27.0",
+]
+
+# TEMPLATE: Update the script name and module path
+[project.scripts]
+my-mcp-server = "my_mcp_server.server:run_server"
+
+[project.urls]
+# TEMPLATE: Update repository URL
+Repository = "https://github.com/YOUR_ORG/YOUR_REPO"
+
+[build-system]
+requires = ["setuptools>=68.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.black]
+line-length = 120
+target-version = ["py310"]
